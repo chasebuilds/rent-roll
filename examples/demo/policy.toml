@@ -1,0 +1,34 @@
+# rent-roll policy. These are LOCAL POLICY EXAMPLES for Synthetic Property Co. (fictional).
+# Every number is a choice a property manager might make, not a statute or a standard, and
+# not legal or accounting advice. Check your own leases and local rules, then edit these.
+
+[policy]
+name = "Example rent roll review policy"
+# Rent is due on the 1st. A late fee posted on or before day grace_days of the month is inside
+# the grace period (RR006); from day 1 + grace_days the rent is past due.
+grace_days = 5
+# A late fee may not exceed the smaller of late_fee_cap dollars and late_fee_cap_pct percent of
+# the lease's monthly rent (RR006).
+late_fee_cap = "75.00"
+late_fee_cap_pct = 10
+# Upper edges, in days since the charge date, of the aging buckets for past due balances.
+# [30, 60, 90] gives 0-30, 31-60, 61-90 and over 90.
+aging_buckets = [30, 60, 90]
+# Rent roll rent and balance may differ from the lease and the ledger by this much (RR001,
+# RR002); deposit held may differ from the lease deposit by this much (RR008).
+tolerance = "1.00"
+# A concession worth more than this many months of the lease's rent (RR010).
+concession_max_months = 1.0
+# A lease rent more than this percent under market rent is "below market".
+below_market_pct = 5
+# Expiration ladder: this many months after the as-of date, and a warning when one month holds
+# more than expiration_max_pct percent of a property's rentable units.
+ladder_months = 12
+expiration_max_pct = 20
+# Months of history for the occupancy measures, ending with the as-of month.
+window_months = 12
+# Story finder: a property whose economic occupancy fell by at least story_min_drop_pts
+# percentage points (first three months of the window against the last three) while its
+# physical occupancy stayed at or above story_min_physical_pct in every month.
+story_min_drop_pts = 4
+story_min_physical_pct = 90

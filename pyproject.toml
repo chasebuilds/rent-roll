@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rent-roll"
+version = "0.1.0"
+description = "Rent roll and tenant ledger review for small landlords and property managers on synthetic units, leases, charges and payments: physical and economic occupancy with gross potential rent, loss to lease, vacancy loss, concessions and bad debt, aging of past due balances, a lease expiration ladder, renewals, days vacant and concession burn-off, plus ten review rules. A review tool, not legal or accounting advice."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "chasebuilds" }]
+keywords = ["rent-roll", "property-management", "landlord", "tenant-ledger", "occupancy", "loss-to-lease", "rental", "audit"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/chasebuilds/rent-roll"
+
+[project.scripts]
+rent-roll = "rent_roll.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

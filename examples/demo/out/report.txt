@@ -1,0 +1,60 @@
+rent-roll 0.1.0
+All data is synthetic: Synthetic Property Co. (fictional), with tenant ids and no names. This is a review tool, not legal or accounting advice. Every finding is a difference in the records to review, not a conclusion about a tenant or anyone else. Thresholds are local policy examples.
+
+Policy: Example rent roll review policy
+As of 2026-10-31: 108 units, 107 rentable (1 down or model left out), 104 occupied, physical occupancy 97.2%
+Leases 194 (104 active), ledger rows 5151; data-quality errors 12 (rows left out), review findings 22 on 21 leases
+Window 2025-11 to 2026-10: gross potential rent $2,005,800.00, rent collected $1,871,624.97
+Open balance $2,557.67 on 9 leases, of which past due balance $2,557.67; credit balances $7,140.00 ($4,055.00 on current leases, $3,085.00 on former leases)
+
+Story: Alder Court's economic occupancy fell from 96.7% to 89.8% (2025-11 to 2026-01 against 2026-08 to 2026-10) while its physical occupancy stayed at or above 96.9% in every month. Concessions rose from 0.0% to 2.3% of gross potential rent and loss to lease from 2.4% to 6.7%; 11 of its 12 renewals from 2026-05 on were signed more than 5% below market, against 8 of 11 before. Separately, Birchwood Commons has 12 leases (34.3% of its 35 rentable units) ending in 2027-02, over the 20% concentration limit. Its economic occupancy went from 95.8% to 94.5% over the same months, so this is a question of when leases end, not of rent levels.
+
+Occupancy by month, all properties (economic = rent collected / GPR)
+month    physical %  economic %  GPR          vacancy     non-revenue  loss to lease  concessions  uncollected  collected
+2025-11  100.0       97.3        $167,150.00  $0.00       $1,410.00    $3,145.00      $0.00        $0.00        $162,595.00
+2025-12  99.1        96.3        $167,150.00  $1,355.00   $1,410.00    $3,315.00      $0.00        $180.00      $160,890.00
+2026-01  99.4        96.5        $167,150.00  $860.16     $1,410.00    $3,560.00      $0.00        $0.00        $161,319.84
+2026-02  94.3        90.2        $167,150.00  $10,286.25  $2,320.71    $3,370.90      $0.00        $345.00      $150,827.14
+2026-03  95.2        89.2        $167,150.00  $9,870.16   $2,685.00    $4,099.04      $1,390.00    $75.00       $149,030.80
+2026-04  97.7        92.3        $167,150.00  $3,328.00   $1,452.50    $6,394.34      $1,694.50    $0.00        $154,280.66
+2026-05  98.9        93.9        $167,150.00  $1,554.68   $1,410.00    $5,007.09      $2,185.00    $0.00        $156,993.23
+2026-06  99.5        93.6        $167,150.00  $955.67     $1,410.00    $6,590.16      $1,685.50    $0.00        $156,508.67
+2026-07  98.6        92.8        $167,150.00  $2,627.42   $1,410.00    $6,429.51      $1,495.00    $135.00      $155,053.07
+2026-08  98.1        92.8        $167,150.00  $2,800.00   $1,410.00    $5,995.00      $1,770.00    $0.00        $155,175.00
+2026-09  99.1        93.1        $167,150.00  $1,294.33   $1,410.00    $6,074.34      $1,770.00    $927.67      $155,673.66
+2026-10  97.4        91.7        $167,150.00  $3,845.00   $1,410.00    $6,227.10      $1,895.00    $495.00      $153,277.90
+
+Economic occupancy by property, first three months against last three
+property           first %  last %  min physical %  concessions %  loss to lease %
+Alder Court        96.7     89.8    96.9            0.0 to 2.3     2.4 to 6.7
+Birchwood Commons  95.8     94.5    83.0            0.0 to 0.6     1.7 to 2.2
+Cedar Row Flats    98.1     93.5    93.7            0.0 to 0.0     1.8 to 1.4
+
+Aging of open balances (days since the charge date)
+bucket   open
+0-30     $645.00
+31-60    $977.67
+61-90    $0.00
+over 90  $935.00
+
+Expiration ladder, next 12 months (warning over 20% of rentable units)
+  Birchwood Commons 2027-02: 12 leases, 34.3% of 35
+
+Findings by rule (a record can carry more than one)
+rule   severity  count  title
+DQ001  error     2      Unreadable date
+DQ002  error     2      Unknown unit
+DQ003  error     2      Unknown lease
+DQ004  error     2      Unreadable value
+DQ005  error     2      Duplicate id
+DQ006  error     2      NSF reversal of an unknown payment
+RR001  review    2      Rent roll rent differs from lease rent
+RR002  review    2      Rent roll balance differs from ledger balance
+RR003  review    2      Rent roll occupancy disagrees with the leases
+RR004  review    2      Overlapping leases on one unit
+RR005  review    2      Lease past its end without a month-to-month flag
+RR006  review    3      Late fee inside the grace period or above the cap
+RR007  review    3      Rent charge missing for an occupied month
+RR008  review    2      Deposit held differs from the lease deposit
+RR009  review    2      Payment after move-out that leaves the lease in credit
+RR010  review    2      Concession larger than policy

@@ -1,0 +1,35 @@
+file,line,rule,severity,property,unit,lease,field,dollars,text
+leases.csv,10,RR008,review,Alder Court,A-105,L0010,deposit,100.00,"ledger holds $665.00 of deposit, lease says $765.00"
+leases.csv,15,RR005,review,Alder Court,A-108,L0015,month_to_month,0.00,"lease ended 2026-06-30, still occupied at 2026-10-31, no renewal and no month-to-month flag"
+leases.csv,57,RR007,review,Alder Court,A-402,L0057,rent,1560.00,"no rent charge in 2026-04, a month the lease occupies the unit"
+leases.csv,67,RR007,review,Alder Court,A-408,L0067,rent,1415.00,"no rent charge in 2026-06, a month the lease occupies the unit"
+leases.csv,83,DQ002,error,,Z-901,L9981,unit,0.00,unit Z-901 is not in units.csv
+leases.csv,99,RR010,review,Birchwood Commons,B-203,L0098,concession_amount,1250.00,"recurring concession worth $3,360.00 is over 1 month of rent ($2,110.00)"
+leases.csv,105,RR005,review,Birchwood Commons,B-207,L0104,month_to_month,0.00,"lease ended 2026-02-28, still occupied at 2026-10-31, no renewal and no month-to-month flag"
+leases.csv,123,RR004,review,Birchwood Commons,B-304,L0122,move_in,0.00,move-in 2026-03-04 is 4 days before lease L0121 on the same unit ends
+leases.csv,141,RR010,review,Cedar Row Flats,C-101,L0140,concession_amount,1065.00,"upfront concession worth $2,130.00 is over 1 month of rent ($1,065.00)"
+leases.csv,153,DQ001,error,Cedar Row Flats,C-404,L9980,start,0.00,start: '2026-13-01' is not a real date
+leases.csv,163,RR004,review,Cedar Row Flats,C-206,L0161,move_in,0.00,move-in 2026-03-05 is 3 days before lease L0160 on the same unit ends
+leases.csv,168,DQ005,error,Cedar Row Flats,C-208,L0165,lease,0.00,lease id L0165 appears earlier in the file
+leases.csv,173,RR008,review,Cedar Row Flats,C-303,L0170,deposit,100.00,"ledger holds $640.00 of deposit, lease says $740.00"
+leases.csv,185,RR007,review,Cedar Row Flats,C-401,L0182,rent,1080.00,"no rent charge in 2026-07, a month the lease occupies the unit"
+ledger.csv,1036,DQ003,error,,,L9990,lease,0.00,lease L9990 is not in leases.csv
+ledger.csv,1370,DQ004,error,Alder Court,A-104,L0007,type,0.00,"type 'refund' is not one of charge, payment, credit, nsf, late_fee"
+ledger.csv,1402,DQ006,error,Cedar Row Flats,C-203,L0154,ref,0.00,"NSF reversal of E999999, which is not a payment of the same amount and code on this lease"
+ledger.csv,1890,RR006,review,Birchwood Commons,B-105,L0078,date,50.00,"late fee E001889: dated day 5, inside the 5-day grace period"
+ledger.csv,2168,RR006,review,Alder Court,A-104,L0007,amount,50.00,late fee E002167: $125.00 is above the cap of $75.00
+ledger.csv,3216,RR006,review,Cedar Row Flats,C-406,L0192,date,50.00,"late fee E003215: dated day 4, inside the 5-day grace period"
+ledger.csv,3459,DQ003,error,,,L9991,lease,0.00,lease L9991 is not in leases.csv
+ledger.csv,4020,DQ004,error,Cedar Row Flats,C-103,L0143,amount,0.00,amount: '1O5.00' is not an amount
+ledger.csv,4057,RR009,review,Cedar Row Flats,C-402,L0183,date,1260.00,"payment E004056 of $1,260.00 on 2026-06-07, after move-out 2026-05-01, leaves a credit of $1,260.00"
+ledger.csv,4338,RR009,review,Birchwood Commons,B-302,L0117,date,1825.00,"payment E004337 of $1,825.00 on 2026-07-27, after move-out 2026-06-19, leaves a credit of $1,825.00"
+ledger.csv,4762,DQ006,error,Alder Court,A-304,L0042,ref,0.00,"NSF reversal of E004760, which is not a payment of the same amount and code on this lease"
+ledger.csv,4843,DQ001,error,Cedar Row Flats,C-208,L0165,date,0.00,date: '2026-02-30' is not a real date
+ledger.csv,4978,DQ005,error,Birchwood Commons,B-303,L0120,entry,0.00,entry id E004976 appears earlier in the file
+rent_roll.csv,24,RR001,review,Alder Court,A-303,L0041,rent,195.00,"rent roll rent $1,715.00 but lease L0041 says $1,520.00"
+rent_roll.csv,29,RR001,review,Alder Court,A-308,L0050,rent,190.00,"rent roll rent $1,545.00 but lease L0050 says $1,355.00"
+rent_roll.csv,43,RR003,review,Birchwood Commons,B-102,L0072,status,0.00,lease L0072 is active at 2026-10-31 but the rent roll shows the unit vacant
+rent_roll.csv,46,RR003,review,Birchwood Commons,B-105,L0078,status,0.00,"unit shown occupied but the rent roll names lease L0078, which is not active on this unit at 2026-10-31"
+rent_roll.csv,61,DQ002,error,,Z-902,,unit,0.00,unit Z-902 is not in units.csv
+rent_roll.csv,63,RR002,review,Birchwood Commons,B-209,L0108,balance,120.00,rent roll balance -$120.00 but the ledger gives $0.00 at 2026-10-31
+rent_roll.csv,81,RR002,review,Cedar Row Flats,C-103,L0143,balance,75.00,rent roll balance $75.00 but the ledger gives $0.00 at 2026-10-31
